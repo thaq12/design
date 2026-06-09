@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ardent Security — Solution Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1E3A5F;
+    --teal: #00C9A7;
+    --teal-dim: #00A389;
+    --teal-pale: rgba(0,201,167,0.12);
+    --teal-glow: rgba(0,201,167,0.06);
+    --white: #F0F4F8;
+    --white-dim: rgba(240,244,248,0.65);
+    --white-faint: rgba(240,244,248,0.25);
+    --border: rgba(0,201,167,0.18);
+    --border-faint: rgba(240,244,248,0.08);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LAYOUT ─────────────────────────────── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── HEADER / NAV ────────────────────────── */
+  header {
+    border-bottom: 1px solid var(--border-faint);
+    padding: 22px 0;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .nav-tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    padding: 88px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -180px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--teal);
+  }
+  h1 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    max-width: 640px;
+  }
+  h1 .accent { color: var(--teal); }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--white-dim);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--teal-dim); }
+  .hero-cta svg { flex-shrink: 0; }
+
+  /* ── DATA MINIMIZATION VISUAL ────────────── */
+  .data-viz {
+    margin: 56px 0 0;
+    padding: 32px 36px;
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .data-viz-label {
+    flex-shrink: 0;
+    width: 120px;
+  }
+  .dvl-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .dvl-desc {
+    font-size: 12px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+  .data-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-name {
+    font-size: 11px;
+    color: var(--white-dim);
+    width: 80px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border-faint);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--teal);
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .bar-fill.at-risk { background: #E8593C; }
+  .bar-fill.reduced { background: var(--teal); }
+  .bar-pct {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white-dim);
+    width: 36px;
+    flex-shrink: 0;
+  }
+
+  /* ── STATS STRIP ─────────────────────────── */
+  .stats {
+    border-top: 1px solid var(--border-faint);
+    border-bottom: 1px solid var(--border-faint);
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.4;
+  }
+
+  /* ── SECTION HEADINGS ────────────────────── */
+  .section { padding: 72px 0; }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--teal);
+  }
+  h2 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-intro {
+    font-size: 16px;
+    color: var(--white-dim);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  /* ── THREE-PHASE PROCESS ─────────────────── */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .phase-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border-faint);
+    border-radius: 14px;
+    padding: 28px 24px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .phase-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+  .phase-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .phase-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .phase-icon svg { color: var(--teal); }
+  h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .phase-body {
+    font-size: 13.5px;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+  .phase-bullets {
+    margin-top: 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .phase-bullets li {
+    font-size: 12px;
+    color: var(--white-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .phase-bullets li::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* ── OUTCOMES GRID ───────────────────────── */
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .outcome-chip {
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .outcome-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .outcome-text {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  /* ── REGULATORY ──────────────────────────── */
+  .regs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .reg-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border-faint);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .reg-badge {
+    display: inline-block;
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .reg-item {
+    border-top: 1px solid var(--border-faint);
+    padding: 12px 0;
+  }
+  .reg-item:last-child { padding-bottom: 0; }
+  .reg-cite {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .reg-text {
+    font-size: 12.5px;
+    color: var(--white-dim);
+    line-height: 1.6;
+  }
+
+  /* ── QUOTE ───────────────────────────────── */
+  .quote-block {
+    background: var(--navy-mid);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 14px 14px 0;
+    padding: 28px 32px;
+    margin: 48px 0;
+  }
+  .quote-text {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .quote-attr {
+    font-size: 12px;
+    color: var(--white-dim);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── CAPABILITIES ────────────────────────── */
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .cap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--navy-mid);
+    border: 1px solid var(--border-faint);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .cap-item:hover { border-color: var(--border); }
+  .cap-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--teal-pale);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cap-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+  .cap-desc {
+    font-size: 12.5px;
+    color: var(--white-dim);
+    line-height: 1.6;
+  }
+
+  /* ── CTA / FOOTER ────────────────────────── */
+  .cta-section {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 0;
+    text-align: center;
+  }
+  .cta-section h2 { margin-bottom: 12px; }
+  .cta-section p {
+    font-size: 16px;
+    color: var(--white-dim);
+    margin-bottom: 32px;
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .cta-primary:hover { background: var(--teal-dim); }
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--white-dim);
+    text-decoration: none;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--white-faint);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .cta-secondary:hover { color: var(--white); border-color: var(--white-dim); }
+
+  footer {
+    padding: 32px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--teal); }
+
+  /* ── DIVIDER ─────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--border-faint);
+    margin: 0;
+  }
+
+  /* ── ANIMATION ───────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .fade-up:nth-child(2) { animation-delay: 0.1s; }
+  .fade-up:nth-child(3) { animation-delay: 0.2s; }
+  .fade-up:nth-child(4) { animation-delay: 0.3s; }
+
+  @media (max-width: 680px) {
+    .container { padding: 0 24px; }
+    .phases { grid-template-columns: 1fr; }
+    .outcomes { grid-template-columns: repeat(2, 1fr); }
+    .regs { grid-template-columns: 1fr; }
+    .caps-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; gap: 32px; }
+    .data-viz { flex-direction: column; gap: 24px; }
+    .data-viz-label { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <nav class="nav-inner">
+      <a class="logo" href="#">
+        <div class="logo-mark">A</div>
+        ARDENT SECURITY
+      </a>
+      <span class="nav-tag">Solution Brief</span>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Data-Centric Security</div>
+    <h1>Minimize data.<br>Reduce risk.<br><span class="accent">Stay compliant.</span></h1>
+    <p class="hero-sub">Most organizations don't know what sensitive data they hold or where it lives. Ardent finds it, maps it, and eliminates it — continuously — so your attack surface shrinks before a breach occurs.</p>
+    <a class="hero-cta" href="mailto:advisor@ardentsec.com">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Contact an advisor
+    </a>
+
+    <!-- Data minimization visual -->
+    <div class="data-viz">
+      <div class="data-viz-label">
+        <div class="dvl-title">Risk Surface</div>
+        <div class="dvl-desc">Before &amp; after Ardent data minimization</div>
+      </div>
+      <div class="data-bars">
+        <div class="bar-row">
+          <span class="bar-name">PII exposure</span>
+          <div class="bar-track"><div class="bar-fill at-risk" id="b1" style="width:0%"></div></div>
+          <span class="bar-pct" id="p1">—</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Excess data</span>
+          <div class="bar-track"><div class="bar-fill at-risk" id="b2" style="width:0%"></div></div>
+          <span class="bar-pct" id="p2">—</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">After Ardent</span>
+          <div class="bar-track"><div class="bar-fill reduced" id="b3" style="width:0%"></div></div>
+          <span class="bar-pct" id="p3">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="container">
+  <div class="stats">
+    <div class="stat fade-up">
+      <div class="stat-num">83%</div>
+      <div class="stat-label">of breaches involve<br>customer PII</div>
+    </div>
+    <div class="stat fade-up">
+      <div class="stat-num">$4.5M</div>
+      <div class="stat-label">average cost of a<br>data breach in 2024</div>
+    </div>
+    <div class="stat fade-up">
+      <div class="stat-num">GDPR+</div>
+      <div class="stat-label">CCPA & FISMA mandates<br>require data minimization</div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE-PHASE PROCESS -->
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">The Ardent Method</div>
+    <h2>A three-phase approach to data security</h2>
+    <p class="section-intro">Ardent applies machine learning and data analytics to rapidly identify excess PII, unused data, and files that are ideal candidates for minimization or deletion.</p>
+
+    <div class="phases">
+      <!-- Phase 1 -->
+      <div class="phase-card fade-up">
+        <div class="phase-num">PHASE 01</div>
+        <div class="phase-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" color="var(--teal)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Identify &amp; Map</h3>
+        <p class="phase-body">Complete a data inventory at the file level. Ardent discovers files across the organization and ML analyzes each for minimization candidacy.</p>
+        <ul class="phase-bullets">
+          <li>File-level discovery across all IT environments</li>
+          <li>PII mapping and sensitivity classification</li>
+          <li>Heat map of Key Risk Indicators (KRI)</li>
+          <li>Metadata analysis — faster than content scanning</li>
+        </ul>
+      </div>
+      <!-- Phase 2 -->
+      <div class="phase-card fade-up">
+        <div class="phase-num">PHASE 02</div>
+        <div class="phase-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" color="var(--teal)"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </div>
+        <h3>Minimize</h3>
+        <p class="phase-body">Initiate remediation using DoD-compliant secure deletion algorithms. Data is sanitized on an ongoing basis — not just at end-of-life.</p>
+        <ul class="phase-bullets">
+          <li>Secure non-recoverable deletion (DoD compliant)</li>
+          <li>Archive or relocate data to safer locations</li>
+          <li>Partial data cleansing to reduce unwanted data</li>
+          <li>Disposition records for audit and compliance</li>
+        </ul>
+      </div>
+      <!-- Phase 3 -->
+      <div class="phase-card fade-up">
+        <div class="phase-num">PHASE 03</div>
+        <div class="phase-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" color="var(--teal)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Automate Compliance</h3>
+        <p class="phase-body">Ardent automates continuous monitoring and scheduled remediations — full data lifecycle support across DevSecOps and the supply chain.</p>
+        <ul class="phase-bullets">
+          <li>Automated scheduled scans and remediations</li>
+          <li>SDLC and DevSecOps supply chain protection</li>
+          <li>PII removal from testing environments</li>
+          <li>Continuous monitoring and reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUTCOMES -->
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">Business Outcomes</div>
+    <h2>What your organization gains</h2>
+    <p class="section-intro">Ardent's data-centric security architecture produces measurable risk reduction across financial, operational, and compliance dimensions.</p>
+
+    <div class="outcomes">
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Reduce financial liability from excess data</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Lower third-party vendor risk</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Enhance cloud data security posture</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Automate key compliance tasks</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Avoid GDPR, CCPA, and FISMA fines</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Enhance consumer trust</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Increase overall security posture</span></div>
+      <div class="outcome-chip"><div class="outcome-dot"></div><span class="outcome-text">Improve operational efficiency</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUOTE -->
+<div class="container">
+  <div class="quote-block">
+    <p class="quote-text">"We must pass laws that require data minimization, ensuring companies do not keep sensitive data that they no longer need."</p>
+    <div class="quote-attr">— Senator Mark Warner &nbsp;·&nbsp; Vice Chairman, Senate Intelligence Committee</div>
+  </div>
+</div>
+
+<!-- REGULATORY -->
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">Regulatory Alignment</div>
+    <h2>Built for today's compliance landscape</h2>
+    <p class="section-intro">Ardent maps directly to the data minimization requirements of the three most consequential privacy frameworks in force today.</p>
+
+    <div class="regs">
+      <!-- GDPR -->
+      <div class="reg-card">
+        <div class="reg-badge">GDPR</div>
+        <div class="reg-item">
+          <div class="reg-cite">Article 5 — Data Minimization</div>
+          <div class="reg-text">Personal data shall be adequate, relevant and limited to what is necessary for the purposes for which it is processed.</div>
+        </div>
+        <div class="reg-item">
+          <div class="reg-cite">Article 17 — Right to Be Forgotten</div>
+          <div class="reg-text">The data subject has the right to obtain erasure of personal data concerning them without undue delay.</div>
+        </div>
+        <div class="reg-item">
+          <div class="reg-cite">Article 15 — Right of Access</div>
+          <div class="reg-text">Data subjects have the right to obtain confirmation of whether personal data are being processed.</div>
+        </div>
+      </div>
+      <!-- CCPA -->
+      <div class="reg-card">
+        <div class="reg-badge">CCPA</div>
+        <div class="reg-item">
+          <div class="reg-cite">§ 1798.110 — Disclosure Right</div>
+          <div class="reg-text">A consumer has the right to request that a business disclose the personal information it has collected about them.</div>
+        </div>
+        <div class="reg-item">
+          <div class="reg-cite">§ 1798.105 — Right to Deletion</div>
+          <div class="reg-text">A consumer has the right to request that a business delete any personal information it has collected from them.</div>
+        </div>
+      </div>
+      <!-- FISMA -->
+      <div class="reg-card">
+        <div class="reg-badge">FISMA</div>
+        <div class="reg-item">
+          <div class="reg-cite">DM-1 — PII Minimization</div>
+          <div class="reg-text">Locate, remove, redact, or anonymize PII. Conduct an initial evaluation and establish a regular review schedule.</div>
+        </div>
+        <div class="reg-item">
+          <div class="reg-cite">DM-2 — Retention & Disposal</div>
+          <div class="reg-text">Maintain a documented data retention and disposal schedule aligned to organizational policy.</div>
+        </div>
+        <div class="reg-item">
+          <div class="reg-cite">DM-3 — Testing Environments</div>
+          <div class="reg-text">Minimize PII used in testing, training, and research environments across the SDLC.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAPABILITIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">Ardent Capabilities</div>
+    <h2>What Ardent does</h2>
+    <p class="section-intro">A comprehensive set of capabilities that covers every stage of the secure data lifecycle — from initial discovery through continuous automated compliance.</p>
+
+    <div class="caps-grid">
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">Discovery &amp; Identification</div>
+          <div class="cap-desc">Finds files across the entire organization in seconds using ML-powered metadata analysis.</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">PII Mapping</div>
+          <div class="cap-desc">Maps personally identifiable information across all environments with risk scoring and sensitivity tiers.</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">Secure Non-Recoverable Deletion</div>
+          <div class="cap-desc">DoD-compliant algorithms sanitize data beyond end-of-life tagging with full disposition records.</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">On-Going Monitoring</div>
+          <div class="cap-desc">Automated scanning and remediation at regular intervals — full data lifecycle support, not one-time cleanup.</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">SDLC Data Protection</div>
+          <div class="cap-desc">Removes misplaced PII from testing, staging, and validation environments across the DevSecOps pipeline.</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="cap-title">Compliance Reporting</div>
+          <div class="cap-desc">Automated summaries and audit trails that demonstrate compliance with GDPR, CCPA, and FISMA mandates.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-eyebrow" style="justify-content: center;">Get Started</div>
+    <h2>Ready to reduce your data risk?</h2>
+    <p>Talk to an Ardent advisor and learn how data minimization can protect your organization and streamline your compliance obligations.</p>
+    <div class="cta-row">
+      <a class="cta-primary" href="mailto:advisor@ardentsec.com">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Contact an advisor
+      </a>
+      <a class="cta-secondary" href="https://www.ardentsec.com">
+        ardentsec.com
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer>
+    <a class="logo" href="#">
+      <div class="logo-mark">A</div>
+      ARDENT SECURITY
+    </a>
+    <div class="footer-links">
+      <a href="https://www.ardentsec.com">ardentsec.com</a>
+      <a href="mailto:advisor@ardentsec.com">advisor@ardentsec.com</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Animate bars on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const configs = [
+        { id: 'b1', pct: 78, pid: 'p1', label: '78%' },
+        { id: 'b2', pct: 65, pid: 'p2', label: '65%' },
+        { id: 'b3', pct: 18, pid: 'p3', label: '18%' },
+      ];
+      configs.forEach(({ id, pct, pid, label }, i) => {
+        setTimeout(() => {
+          const bar = document.getElementById(id);
+          const txt = document.getElementById(pid);
+          if (bar) bar.style.width = pct + '%';
+          if (txt) txt.textContent = label;
+        }, i * 200);
+      });
+    }, 400);
+  });
+
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
